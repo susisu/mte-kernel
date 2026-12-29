@@ -66,6 +66,7 @@ describe("options(obj)", () => {
         minDelimiterWidth: 3,
         defaultAlignment : DefaultAlignment.LEFT,
         headerAlignment  : HeaderAlignment.FOLLOW,
+        preserveNbsp     : false,
         smartCursor      : false,
         textWidthOptions : {
           normalize      : true,
@@ -87,6 +88,7 @@ describe("options(obj)", () => {
         minDelimiterWidth: 5,
         defaultAlignment : DefaultAlignment.LEFT,
         headerAlignment  : HeaderAlignment.FOLLOW,
+        preserveNbsp     : false,
         smartCursor      : false,
         textWidthOptions : {
           normalize      : true,
@@ -106,6 +108,7 @@ describe("options(obj)", () => {
         minDelimiterWidth: 3,
         defaultAlignment : DefaultAlignment.LEFT,
         headerAlignment  : HeaderAlignment.FOLLOW,
+        preserveNbsp     : false,
         smartCursor      : false,
         textWidthOptions : {
           normalize      : true,
@@ -128,6 +131,7 @@ describe("options(obj)", () => {
         minDelimiterWidth: 3,
         defaultAlignment : DefaultAlignment.LEFT,
         headerAlignment  : HeaderAlignment.FOLLOW,
+        preserveNbsp     : false,
         smartCursor      : false,
         textWidthOptions : {
           normalize      : false,
@@ -144,6 +148,7 @@ describe("options(obj)", () => {
         minDelimiterWidth: 5,
         defaultAlignment : DefaultAlignment.CENTER,
         headerAlignment  : HeaderAlignment.CENTER,
+        preserveNbsp     : true,
         smartCursor      : true,
         textWidthOptions : {
           normalize      : false,
@@ -158,6 +163,7 @@ describe("options(obj)", () => {
         minDelimiterWidth: 5,
         defaultAlignment : DefaultAlignment.CENTER,
         headerAlignment  : HeaderAlignment.CENTER,
+        preserveNbsp     : true,
         smartCursor      : true,
         textWidthOptions : {
           normalize      : false,

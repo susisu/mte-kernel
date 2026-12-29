@@ -1,4 +1,5 @@
 import { expect } from "chai";
+import { options } from "../lib/options.js";
 
 import { Alignment, DefaultAlignment, HeaderAlignment } from "../lib/alignment";
 import { TableCell } from "../lib/table-cell.js";
@@ -825,6 +826,23 @@ describe("_weakFormatTable(table, options)", () => {
  * @test {formatTable}
  */
 describe("formatTable(table, options)", () => {
+  for (const formatType of [FormatType.NORMAL, FormatType.WEAK]) {
+    it(`should preserve non-breaking spaces only when requested (${formatType})`, () => {
+      const lines = ["| \u00a0head |", "| --- |", "| \t\u00a0item\u00a0  |", "| \u00a0 |"];
+      const defaults = options({ formatType });
+      expect(readTable(lines, defaults).getRowAt(2).getCellAt(0).content).to.equal("item");
+
+      const opts = options({ formatType, preserveNbsp: true });
+      const formatted = formatTable(readTable(lines, opts), opts).table;
+      const cell = formatted.getRowAt(2).getCellAt(0);
+      expect(formatted.getRowAt(0).getCellAt(0).content).to.equal("\u00a0head");
+      expect(cell.content).to.equal("\u00a0item\u00a0");
+      expect(cell.computeContentOffset(cell.paddingLeft + 1)).to.equal(1);
+      expect(formatted.getRowAt(3).getCellAt(0).content).to.equal("\u00a0");
+      expect(formatTable(formatted, opts).table.toLines()).to.deep.equal(formatted.toLines());
+    });
+  }
+
   it("should format a table, normally or weakly", () => {
     const twOptions = {
       normalize      : false,
